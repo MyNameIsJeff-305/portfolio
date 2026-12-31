@@ -2,7 +2,7 @@
 
 Personal site built with [Astro](https://astro.build). Static output, no UI framework.
 
-Live: https://mynameisjeffportfolio.netlify.app
+Live: https://mgrdev.us
 
 ## Run it
 
