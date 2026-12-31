@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# One address for search engines: the old Netlify URL forwards to the domain.
+[[redirects]]
+  from = "https://mynameisjeffportfolio.netlify.app/*"
+  to = "https://mgrdev.us/:splat"
+  status = 301
+  force = true
