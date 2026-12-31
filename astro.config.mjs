@@ -1,9 +1,11 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 
-import tailwind from '@astrojs/tailwind';
-
-// https://astro.build/config
+// `site` feeds the canonical URLs, sitemap, robots.txt, llms.txt and JSON-LD.
+// Change it here when the site moves to a custom domain.
 export default defineConfig({
-  integrations: [tailwind()]
+  site: "https://mynameisjeffportfolio.netlify.app",
+  integrations: [sitemap()],
+  build: { inlineStylesheets: "always" },
 });

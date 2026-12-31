@@ -1,0 +1,52 @@
+---
+// Cuban cement tiles in Miami colours. Every tile turns a quarter when touched.
+import { Image } from "astro:assets";
+import portrait from "../assets/michel-garcia-ribalta.jpg";
+
+const G = "#ff7a68", I = "#10243e", L = "#0b7a82", S = "#ffc94d", W = "#ffffff";
+type Draw = (a: string, b: string, c: string, d: string) => string;
+const petal = (f: string, r: number) => `<path d="M50 50Q50 6 94 6 94 50 50 50" fill="${f}" transform="rotate(${r} 50 50)"/>`;
+
+const flower: Draw = (a, b, c, d) =>
+  `<rect width="100" height="100" fill="${a}"/>` +
+  [0, 90, 180, 270].map((r, i) => petal(i % 2 ? c : b, r)).join("") +
+  `<circle cx="50" cy="50" r="12" fill="${d}"/>`;
+const deco: Draw = (a, b, c, d) =>
+  `<rect width="100" height="100" fill="${a}"/><circle cy="100" r="100" fill="${b}"/><circle cy="100" r="72" fill="${c}"/><circle cy="100" r="44" fill="${d}"/><circle cy="100" r="18" fill="${a}"/>`;
+const wave: Draw = (a, b, c) =>
+  `<rect width="100" height="100" fill="${a}"/><circle r="66" fill="${b}"/><circle r="33" fill="${c}"/><circle cx="100" cy="100" r="66" fill="${b}"/><circle cx="100" cy="100" r="33" fill="${c}"/>`;
+const diamond: Draw = (a, b, c, d) =>
+  `<rect width="100" height="100" fill="${a}"/><path d="M50 0 100 50 50 100 0 50z" fill="${b}"/><path d="M50 22 78 50 50 78 22 50z" fill="${c}"/><circle cx="50" cy="50" r="11" fill="${d}"/>`;
+
+// 5 columns; the portrait covers columns 2-3 of rows 2-3.
+const tiles: ([Draw, string, string, string, string, number] | null)[] = [
+  [deco, I, S, G, W, 0], [flower, W, L, I, S, 0], [wave, S, I, W, G, 0], [deco, L, W, I, S, 90], [flower, I, G, S, W, 0],
+  [diamond, L, W, I, G, 0], null, null, [wave, W, L, S, G, 90], [deco, S, I, W, G, 180],
+  [wave, I, S, G, W, 0], null, null, [flower, S, I, L, W, 0], [diamond, W, G, I, S, 0],
+  [flower, W, I, G, S, 0], [deco, S, L, W, I, 270], [diamond, I, S, L, W, 0], [deco, W, I, S, L, 0], [wave, L, W, I, G, 90],
+  [deco, L, W, S, I, 180], [wave, I, W, L, G, 90], [flower, L, S, W, I, 0], [wave, S, L, W, G, 0], [deco, I, S, W, L, 270],
+];
+---
+
+<div class="mosaic" id="mosaic">
+  {tiles.map((t) => t && (
+    <svg viewBox="0 0 100 100" aria-hidden="true" style={`rotate:${t[5]}deg`} data-r={t[5]} set:html={t[0](t[1], t[2], t[3], t[4])} />
+  ))}
+  <Image src={portrait} alt="Portrait of Michel Garcia Ribalta" widths={[320, 460]} sizes="(max-width: 860px) 40vw, 260px" loading="eager" fetchpriority="high" />
+</div>
+
+<script>
+  document.getElementById("mosaic")!.addEventListener("pointerdown", (e) => {
+    const tile = (e.target as Element).closest("svg");
+    if (!tile) return;
+    const r = Number(tile.dataset.r) + 90;
+    tile.dataset.r = String(r);
+    tile.style.rotate = `${r}deg`;
+  });
+</script>
+
+<style>
+  .mosaic { display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; background: var(--ink); }
+  .mosaic svg { width: 100%; aspect-ratio: 1; display: block; cursor: pointer; transition: rotate .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .mosaic img { grid-area: 2 / 2 / span 2 / span 2; width: 100%; height: 100%; object-fit: cover; }
+</style>
