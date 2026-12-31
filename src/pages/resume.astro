@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import { profile, jobs, skills, education } from "../data/profile";
+const short = (u: string) => u.replace(/^https:\/\/(www\.)?/, "");
+---
+<Base
+  title="Resume of Michel Garcia Ribalta, Senior Software Engineer"
+  description="Work history, skills and education of Michel Garcia Ribalta, a senior software engineer in Miami with 6+ years in React, React Native, Django and AI automation."
+>
+  <nav class="bar" aria-label="Resume">
+    <a href="/">Back to portfolio</a>
+    <button class="btn" type="button" id="print">Save as PDF</button>
+  </nav>
+  <main id="main">
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.title}</p>
+    <p class="contact">
+      <span>{profile.city}, {profile.region}</span>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a href={profile.linkedin}>{short(profile.linkedin)}</a>
+      <a href={profile.github}>{short(profile.github)}</a>
+    </p>
+    <p>{profile.summary}{profile.available && " Available for hire."}</p>
+
+    <h2>Experience</h2>
+    {jobs.map((j) => (
+      <section>
+        <div class="row"><h3>{j.title}{j.company && `, ${j.company}`}</h3><span>{j.dates}</span></div>
+        <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+      </section>
+    ))}
+
+    <h2>Skills</h2>
+    <dl>
+      {skills.map((s) => <div><dt>{s.area}</dt><dd>{s.items.join(", ")}</dd></div>)}
+      <div><dt>Languages</dt><dd>English and Spanish</dd></div>
+    </dl>
+
+    <h2>Education</h2>
+    {education.map((e) => <div class="row"><p><strong>{e.degree}</strong>, {e.school}</p><span>{e.dates}</span></div>)}
+  </main>
+</Base>
+<script>document.getElementById("print")!.onclick = () => print();</script>
+<style>
+  .bar { background: var(--guava); padding: 12px max(5vw, 18px); display: flex; justify-content: space-between; align-items: center; }
+  .bar a { padding: 10px 0; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 18px 80px; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+  h2 { font-size: 1.4rem; margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--guava); }
+  h3 { font-size: 1.08rem; }
+  .role { font-weight: 650; color: var(--lagoon); margin: 8px 0; }
+  .contact { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 16px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; align-items: baseline; }
+  .row p { margin: 0 0 6px; }
+  ul { margin: 8px 0 20px; padding-left: 1.2em; } li { margin-bottom: 5px; }
+  dl { margin: 0; } dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 0 16px; margin-bottom: 7px; } dt { font-weight: 650; } dd { margin: 0; }
+  @media (max-width: 560px) { dl div { grid-template-columns: 1fr; } }
+  @media print {
+    @page { margin: 12mm; }
+    .bar { display: none; }
+    main { padding: 0; max-width: none; font-size: 9.6pt; line-height: 1.36; }
+    h1 { font-size: 21pt; } h2 { font-size: 12pt; margin: 11px 0 6px; padding-bottom: 3px; } h3 { font-size: 10pt; }
+    ul { margin: 3px 0 8px; } li { margin-bottom: 1px; } dl div { margin-bottom: 2px; }
+    section { break-inside: avoid; }
+  }
+</style>
